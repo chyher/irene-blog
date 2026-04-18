@@ -1,0 +1,404 @@
+/* 气泡覆盖层 */
+.bubble-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* 气泡卡片 */
+.bubble-card {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  margin-top: -20px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(249, 115, 22, 0.7);
+  border-radius: 12px;
+  padding: 12px 14px;
+  min-width: 140px;
+  max-width: 180px;
+  box-shadow: 0 4px 20px rgba(249, 115, 22, 0.15);
+  pointer-events: auto;
+  cursor: pointer;
+  animation: bubbleIn 0.3s ease-out;
+  transition: all 0.2s ease;
+}
+
+.bubble-card:hover {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: #f97316;
+  box-shadow: 0 6px 28px rgba(249, 115, 22, 0.35);
+  transform: translate(-50%, -100%) scale(1.02);
+}
+
+@keyframes bubbleIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -90%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%);
+  }
+}
+
+/* 小尾巴 - 指向上方 */
+.bubble-tail {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 10px solid rgba(249, 115, 22, 0.7);
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.bubble-tail::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid rgba(255, 255, 255, 0.45);
+  top: -12px;
+  left: -6px;
+}
+
+/* 关闭按钮 */
+.bubble-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  border: none;
+  background: #f1f5f9;
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 1;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.bubble-close:hover {
+  background: #ef4444;
+  color: white;
+}
+
+/* 气泡内容 */
+.bubble-province {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f97316;
+  margin-bottom: 4px;
+  padding-right: 16px;
+}
+
+.bubble-attraction {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 6px;
+}
+
+.bubble-experience {
+  font-size: 11px;
+  color: #6b7280;
+  background: #fef3c7;
+  padding: 6px 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.bubble-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bubble-price {
+  font-size: 12px;
+  font-weight: 600;
+  color: #059669;
+}
+
+.bubble-rating {
+  font-size: 11px;
+  color: #f59e0b;
+}
+
+/* 选中气泡 */
+.bubble-selected {
+  border-color: #f97316 !important;
+  box-shadow: 0 6px 28px rgba(249, 115, 22, 0.5) !important;
+  animation: bubbleSelected 0.5s ease-in-out infinite alternate !important;
+}
+
+@keyframes bubbleSelected {
+  from {
+    transform: translate(-50%, -100%) scale(1);
+  }
+  to {
+    transform: translate(-50%, -100%) scale(1.03);
+  }
+}
+
+/* 小猫爪子 */
+.bubble-paw {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 26px;
+  animation: pawBounce 0.6s ease-in-out infinite;
+  filter: contrast(1.3) brightness(1.1) drop-shadow(0 3px 6px rgba(0,0,0,0.4));
+}
+
+@keyframes pawBounce {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0) rotate(-10deg);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-8px) rotate(10deg);
+  }
+}
+
+/* Irene 小猫 - 新布局 */
+.irene-cat {
+  position: fixed;
+  top: 80px;
+  right: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 1100;
+  pointer-events: auto;
+}
+
+.irene-avatar {
+  font-size: 64px;
+  filter: contrast(1.2) brightness(1.1) drop-shadow(0 3px 6px rgba(0,0,0,0.5));
+  transition: transform 0.3s ease;
+  image-rendering: pixelated;
+}
+
+.irene-cat.talking .irene-avatar {
+  animation: ireneTalking 0.4s ease-in-out infinite;
+}
+
+.irene-cat.thinking .irene-avatar {
+  animation: ireneThinking 1.5s ease-in-out infinite;
+}
+
+@keyframes ireneThinking {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.05) rotate(-5deg); }
+  50% { transform: scale(1.02) rotate(0deg); }
+  75% { transform: scale(1.08) rotate(5deg); }
+}
+
+@keyframes ireneTalking {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* 左边：想去哪儿气泡 */
+.irene-speech-left {
+  position: absolute;
+  right: 80px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, #fff 0%, #fef3c7 100%);
+  border: 3px solid #f97316;
+  border-radius: 16px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(249, 115, 22, 0.3);
+  animation: speechLeft 0.4s ease-out;
+}
+
+.irene-speech-left::after {
+  content: '';
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 12px solid #f97316;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+}
+
+@keyframes speechLeft {
+  from { opacity: 0; transform: translateY(-50%) translateX(20px); }
+  to { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+
+/* 下边：不想听你的意见 - 醒目气泡 */
+.irene-mute-btn {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  border: 3px solid #ef4444;
+  border-radius: 16px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #dc2626;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+  animation: pulseBtn 2s ease-in-out infinite;
+}
+
+.irene-mute-btn:hover {
+  background: linear-gradient(135deg, #fecaca 0%, #fca5a5 100%);
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35);
+}
+
+@keyframes pulseBtn {
+  0%, 100% { box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25); }
+  50% { box-shadow: 0 4px 20px rgba(239, 68, 68, 0.45); }
+}
+
+.irene-muted {
+  font-size: 12px;
+  color: #94a3b8;
+  padding: 4px 8px;
+}
+
+/* Irene 说话气泡 - 指向下方 */
+.irene-speech {
+  position: relative;
+  background: linear-gradient(135deg, #fff 0%, #fef3c7 100%);
+  border: 3px solid #f97316;
+  border-radius: 20px;
+  padding: 14px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2937;
+  box-shadow: 0 8px 32px rgba(249, 115, 22, 0.4), 0 0 0 1px rgba(249, 115, 22, 0.1);
+  animation: speechBounce 0.6s ease-out;
+  text-align: center;
+  min-width: 160px;
+}
+
+/* 三角形指向下方（指向猫） */
+.irene-speech::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-bottom: 14px solid #f97316;
+}
+
+.irene-speech::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 11px solid #fef3c7;
+}
+
+@keyframes speechBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) translateY(-30px);
+  }
+  50% {
+    transform: scale(1.1) translateY(5px);
+  }
+  70% {
+    transform: scale(0.95) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* 不同意气泡 - 更强冲击 */
+.irene-disagree {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 50%, #fca5a5 100%) !important;
+  border-color: #ef4444 !important;
+  border-width: 4px !important;
+  cursor: pointer;
+  animation: angryShake 0.5s ease-out, speechBounce 0.6s ease-out !important;
+  transform-origin: center bottom;
+}
+
+.irene-disagree::before {
+  border-bottom-color: #ef4444 !important;
+  top: -16px !important;
+}
+
+.irene-disagree::after {
+  border-bottom-color: #fecaca !important;
+  top: -12px !important;
+}
+
+.irene-disagree:hover {
+  background: linear-gradient(135deg, #fecaca 0%, #f87171 50%, #ef4444 100%) !important;
+  transform: scale(1.05);
+}
+
+@keyframes angryShake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(8deg); }
+  60% { transform: rotate(-6deg); }
+  80% { transform: rotate(4deg); }
+}
+
+/* 难过状态 */
+.irene-cat.sad .irene-avatar {
+  animation: ireneSad 1.5s ease-in-out infinite;
+  filter: contrast(0.9) brightness(0.9) saturate(0.8) drop-shadow(0 3px 6px rgba(0,0,0,0.5));
+}
+
+@keyframes ireneSad {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg) scale(1);
+  }
+  15% {
+    transform: translateY(3px) rotate(-10deg) scale(0.9);
+  }
+  30% {
+    transform: translateY(0) rotate(-3deg) scale(0.95);
+  }
+  45% {
+    transform: translateY(4px) rotate(-12deg) scale(0.88);
+  }
+  60% {
+    transform: translateY(0) rotate(-5deg) scale(0.92);
+  }
+  75% {
+    transform: translateY(2px) rotate(-8deg) scale(0.9);
+  }
+}

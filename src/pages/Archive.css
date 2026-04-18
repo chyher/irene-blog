@@ -1,0 +1,198 @@
+/* Archive Page Styles */
+.archive-page {
+  min-height: calc(100vh - 60px);
+  background: var(--bg-primary);
+}
+
+/* ========== Page Header ========== */
+.page-header {
+  padding: 80px 24px 60px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(0, 245, 255, 0.05) 0%, transparent 100%);
+}
+
+.page-header .container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 700;
+  margin-bottom: 12px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--text-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.page-subtitle {
+  font-size: 18px;
+  color: var(--text-secondary);
+}
+
+/* ========== Archive Content ========== */
+.archive-content {
+  padding: 40px 24px 100px;
+}
+
+.archive-content .container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.archive-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.archive-year {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.archive-year.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.archive-year-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--accent-cyan);
+}
+
+.archive-year-header h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+.archive-year-header .count {
+  font-size: 14px;
+  color: var(--text-secondary);
+  background: rgba(0, 245, 255, 0.1);
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+
+.archive-list {
+  list-style: none;
+  padding: 0;
+  background: var(--bg-card);
+  border: var(--border-glow);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.archive-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.archive-item:last-child {
+  border-bottom: none;
+}
+
+.archive-item a {
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+  gap: 16px;
+}
+
+.archive-item a:hover {
+  background: rgba(0, 245, 255, 0.05);
+  color: var(--text-primary);
+  padding-left: 32px;
+}
+
+.post-title {
+  flex: 1;
+  font-size: 15px;
+}
+
+.post-date {
+  font-size: 13px;
+  color: var(--text-muted);
+  min-width: 50px;
+}
+
+.post-category {
+  font-size: 12px;
+  padding: 4px 10px;
+  background: rgba(168, 85, 247, 0.15);
+  color: var(--accent-purple);
+  border-radius: 10px;
+}
+
+/* ========== Footer ========== */
+.site-footer {
+  padding: 40px 24px;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.site-footer p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.site-footer .heart {
+  color: var(--accent-magenta);
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.footer-tagline {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #666;
+}
+
+/* ========== Container ========== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ========== Mobile ========== */
+@media (max-width: 768px) {
+  .page-header {
+    padding: 60px 24px 40px;
+  }
+
+  .archive-year-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .archive-item a {
+    flex-wrap: wrap;
+    padding: 14px 16px;
+  }
+
+  .post-title {
+    flex: none;
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .post-date,
+  .post-category {
+    font-size: 12px;
+  }
+}
